@@ -20,3 +20,7 @@ mot = "cn.nukkit:nukkit:MOT-0.0.2"
 
 stray-server = { module = "it.bitrule.stray:server", version.ref = "stray" }
 stray-common = { module = "it.bitrule.stray:common", version.ref = "stray" }
+
+commandapiNukkit = "it.bitrule.plorex.commands:nukkitv2:2024.0106.8"
+miwiklark = "it.bitrule.miwiklark:miwiklark-core:2024.0803.19"
+fakeinventories = "com.nukkitx:fakeinventories:1.0.6-SNAPSHOT"
