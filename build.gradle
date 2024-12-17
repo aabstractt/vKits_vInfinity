@@ -20,6 +20,8 @@ repositories {
 }
 
 dependencies {
+    compileOnly 'it.bitrule.sprinkle:sprinkle-core:2024.0124.1'
+
     compileOnly libs.commandapiNukkit.get()
     compileOnly libs.fakeinventories.get()
     compileOnly libs.plorexCrates.get()

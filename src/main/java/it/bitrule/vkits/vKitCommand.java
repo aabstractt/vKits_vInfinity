@@ -71,7 +71,7 @@ public class vKitCommand extends Command {
         Integer lastTimeCommandUsed = playerInfo.getLastTimeCommandUsed();
         long timeElapsed = lastTimeCommandUsed != null ? Instant.now().getEpochSecond() - lastTimeCommandUsed : -1L;
         if (timeElapsed > -1L && commandCountdown > timeElapsed) {
-            sender.sendMessage(TextFormat.RED + "You need to wait " + DateUtils.parseMillis(commandCountdown - timeElapsed) + " before using this command again.");
+            sender.sendMessage(TextFormat.RED + "You need to wait " + DateUtils.parseMillis((commandCountdown - timeElapsed) * 1000L) + " before using this command again.");
 
             return true;
         }
@@ -91,7 +91,7 @@ public class vKitCommand extends Command {
                         "cr give \"" + crateName + "\" \"" + sender.getName() + "\""
                 );
 
-        sender.sendMessage(TextFormat.GREEN + "You successfully reclaimed the vKit " + TextFormat.DARK_GREEN + args[0] + TextFormat.GREEN + ", you have to wait " + TextFormat.MATERIAL_EMERALD + DateUtils.parseMillis(commandCountdown) + TextFormat.GREEN + " to reclaim another one!");
+        sender.sendMessage(TextFormat.GREEN + "You successfully reclaimed the vKit " + TextFormat.DARK_GREEN + args[0] + TextFormat.GREEN + ", you have to wait " + TextFormat.MATERIAL_EMERALD + DateUtils.parseMillis(commandCountdown * 1000L) + TextFormat.GREEN + " to reclaim another one!");
 
         return true;
     }
