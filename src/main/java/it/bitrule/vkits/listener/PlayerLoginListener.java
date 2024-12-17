@@ -5,6 +5,7 @@ import cn.nukkit.event.EventHandler;
 import cn.nukkit.event.Listener;
 import cn.nukkit.event.player.PlayerLoginEvent;
 import it.bitrule.miwiklark.common.Miwiklark;
+import it.bitrule.stray.common.utils.concurrency.Promise;
 import it.bitrule.vkits.factory.PlayerFactory;
 import it.bitrule.vkits.player.PlayerInfo;
 import lombok.NonNull;
@@ -23,15 +24,18 @@ public class PlayerLoginListener implements Listener {
     @EventHandler
     public void onPlayerLoginEvent(@NonNull PlayerLoginEvent ev) {
         Player player = ev.getPlayer();
-        if (!player.isOnline()) {
-            throw new IllegalStateException("Player is not online");
-        }
 
-        PlayerInfo playerInfo = Miwiklark.getRepository(PlayerInfo.class)
+        Promise.supplyAsync(() -> Miwiklark.getRepository(PlayerInfo.class)
                 .findOne(player.getLoginChainData().getXUID())
-                .orElse(new PlayerInfo(player.getLoginChainData().getXUID(), player.getName()));
-        if (!playerInfo.getKnownName().equalsIgnoreCase(player.getName())) playerInfo.setKnownName(player.getName());
+                .orElse(new PlayerInfo(player.getLoginChainData().getXUID(), player.getName()))
+        ).whenComplete((playerInfo, throwable) -> {
+            if (throwable != null) {
+                throwable.printStackTrace(System.err);
+            } else {
+                if (!playerInfo.getKnownName().equalsIgnoreCase(player.getName())) playerInfo.setKnownName(player.getName());
 
-        this.playerFactory.cache(playerInfo);
+                this.playerFactory.cache(playerInfo);
+            }
+        });
     }
 }

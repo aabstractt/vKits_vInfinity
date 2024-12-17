@@ -22,6 +22,7 @@ repositories {
 dependencies {
     compileOnly libs.commandapiNukkit.get()
     compileOnly libs.fakeinventories.get()
+    compileOnly libs.plorexCrates.get()
     compileOnly(libs.annotations.get())
     compileOnly libs.miwiklark.get()
     compileOnly libs.mongodb.get()
@@ -71,8 +72,8 @@ java {
 }
 
 nukkit {
-    main = "it.bitrule.phoenix.Phoenix"
-    api = ["1.0.0"]
+    main = "it.bitrule.vkits.Main"
+    api = ["0.0.0.BETA1"]
     version = "${project.version}"
     authors = ["bitrule"]
     description = "${findProperty("plugin-description")}"

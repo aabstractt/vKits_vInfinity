@@ -1,0 +1,12 @@
+types:
+  abilities: "Abilities"
+  keys: "Keys"
+  armor: "Armor"
+crates:
+  - "Abilities"
+  - "Keys"
+  - "Armor"
+
+command-countdown: 259200 # 3 days
+
+mongo-dbname: "hcf"
