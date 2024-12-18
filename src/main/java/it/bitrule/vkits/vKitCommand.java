@@ -88,7 +88,7 @@ public class vKitCommand extends Command {
         Server.getInstance()
                 .dispatchCommand(
                         Server.getInstance().getConsoleSender(),
-                        "cr give \"" + crateName + "\" \"" + sender.getName() + "\""
+                        String.format("cr give \"%s\" \"%s\" 1", crateName, sender.getName())
                 );
 
         sender.sendMessage(TextFormat.GREEN + "You successfully reclaimed the vKit " + TextFormat.DARK_GREEN + args[0] + TextFormat.GREEN + ", you have to wait " + TextFormat.MATERIAL_EMERALD + DateUtils.parseMillis(commandCountdown * 1000L) + TextFormat.GREEN + " to reclaim another one!");

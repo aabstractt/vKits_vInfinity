@@ -1,11 +1,11 @@
 types:
-  abilities: "Abilities"
-  keys: "Keys"
-  armor: "Armor"
+  abilities: "vKit Abilities"
+  keys: "vKit Keys"
+  armor: "vKit Armor"
 crates:
-  - "Abilities"
-  - "Keys"
-  - "Armor"
+  - "vKit Keys"
+  - "vKit Abilities"
+  - "vKit Armor"
 
 command-countdown: 259200 # 3 days
 

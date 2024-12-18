@@ -24,8 +24,8 @@ public class KitCanBeReclaimedListener implements Listener {
             throw new IllegalArgumentException("Player is not online.");
         }
 
-        String kitName = ev.getKit().getName().toLowerCase();
-        if (!kitName.startsWith("vkit")) return;
+        String kitName = ev.getKit().getName();
+        if (!kitName.startsWith("vKit")) return;
 
         PlayerInfo playerInfo = this.playerFactory.findById(player.getLoginChainData().getXUID());
         if (playerInfo == null) {
@@ -41,13 +41,9 @@ public class KitCanBeReclaimedListener implements Listener {
             return;
         }
 
-        kitName = kitName.replace("vkit ", "");
-        String crateName = this.plugin.getConfig().getString("types." + kitName);
-        if (crateName == null || crateName.isBlank()) {
-            throw new IllegalArgumentException("Invalid kit name: " + kitName);
-        }
+        if (!this.plugin.getConfig().getStringList("crates").contains(kitName)) return;
 
         Integer expiresAt = playerInfo.getUnlocked().get(kitName);
-        ev.setCancelled(expiresAt == null || System.currentTimeMillis() > expiresAt);
+        ev.setCancelled(expiresAt == null || System.currentTimeMillis() > expiresAt * 1000L);
     }
 }
