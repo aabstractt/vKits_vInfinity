@@ -86,7 +86,7 @@ public class vKitCommand extends Command {
         playerInfo.setLastTimeCommandUsed((int) Instant.now().getEpochSecond());
 
         Server.getInstance()
-                .dispatchCommand(
+                .executeCommand(
                         Server.getInstance().getConsoleSender(),
                         String.format("cr give \"%s\" \"%s\" 1", crateName, sender.getName())
                 );

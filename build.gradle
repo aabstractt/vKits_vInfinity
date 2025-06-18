@@ -23,16 +23,16 @@ dependencies {
     compileOnly 'it.bitrule.sprinkle:sprinkle-core:2024.0124.1'
 
     compileOnly libs.commandapiNukkit.get()
-    compileOnly libs.fakeinventories.get()
     compileOnly libs.plorexCrates.get()
     compileOnly(libs.annotations.get())
     compileOnly libs.miwiklark.get()
     compileOnly libs.mongodb.get()
+    compileOnly libs.gson.get()
 
     compileOnly libs.stray.server.get()
     compileOnly libs.stray.common.get()
 
-    compileOnly files("lib/nukkit.jar")
+    compileOnly files("lib/powernukkitxx.jar")
 
     compileOnly(libs.lombok.get())
     annotationProcessor(libs.lombok.get())
@@ -75,7 +75,7 @@ java {
 
 nukkit {
     main = "it.bitrule.vkits.Main"
-    api = ["0.0.0.BETA1"]
+    api = ["2.0.0"]
     version = "${project.version}"
     authors = ["bitrule"]
     description = "${findProperty("plugin-description")}"

@@ -1,11 +1,11 @@
 package it.bitrule.vkits.factory;
 
-import com.google.common.collect.Maps;
 import it.bitrule.vkits.player.PlayerInfo;
 import lombok.NonNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class PlayerFactory {
 
@@ -14,7 +14,7 @@ public class PlayerFactory {
      * The key is the Xbox Live ID of the player.
      * The value is the player info.
      */
-    private final @NonNull Map<String, PlayerInfo> players = Maps.newConcurrentMap();
+    private final @NonNull Map<String, PlayerInfo> players = new ConcurrentHashMap<>();
 
     /**
      * Find the player by the Xbox Live ID.

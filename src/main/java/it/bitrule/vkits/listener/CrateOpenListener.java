@@ -2,14 +2,16 @@ package it.bitrule.vkits.listener;
 
 import cn.nukkit.Player;
 import cn.nukkit.Server;
-import cn.nukkit.block.BlockEmerald;
-import cn.nukkit.block.BlockIron;
+import cn.nukkit.block.BlockEmeraldBlock;
+import cn.nukkit.block.BlockHopper;
+import cn.nukkit.block.BlockIronBlock;
 import cn.nukkit.event.EventHandler;
 import cn.nukkit.event.Listener;
+import cn.nukkit.inventory.fake.FakeInventory;
+import cn.nukkit.inventory.fake.FakeInventoryType;
 import cn.nukkit.item.Item;
 import cn.nukkit.scheduler.TaskHandler;
 import cn.nukkit.utils.TextFormat;
-import com.nukkitx.fakeinventories.inventory.ChestFakeInventory;
 import it.bitrule.plorex.crates.event.CrateOpenEvent;
 import it.bitrule.plorex.crates.object.rewards.CrateReward;
 import it.bitrule.stray.common.utils.date.DateUtils;
@@ -21,6 +23,7 @@ import lombok.RequiredArgsConstructor;
 
 import java.util.Optional;
 import java.util.concurrent.ThreadLocalRandom;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Stream;
@@ -51,14 +54,18 @@ public class CrateOpenListener implements Listener {
 
         player.sendMessage(TextFormat.colorize("&b&lInfinity &8» &r&7You have 10% chance to unlock the &l" + ev.getCrate().getDisplayName() + "&r&7 vKit!"));
 
-        ChestFakeInventory chestFakeInventory = new ChestFakeInventory();
-        chestFakeInventory.setTitle(TextFormat.colorize("&r&8Unlock &l" + ev.getCrate().getDisplayName() + "&r&8 vKit?"));
+        FakeInventory fakeInventory = new FakeInventory(FakeInventoryType.CHEST);
+        fakeInventory.setTitle(TextFormat.colorize("&r&8Unlock &l" + ev.getCrate().getDisplayName() + "&r&8 vKit?"));
+        fakeInventory.setDefaultItemHandler((fakeInventory1, i, item, item1, itemStackRequestActionEvent) -> itemStackRequestActionEvent.setCancelled());
 
+        fakeInventory.setItem(4, new BlockHopper().toItem()
+                .setCustomName(TextFormat.colorize("&r&l&610%&r&7 chance to unlock the &l" + ev.getCrate().getDisplayName() + "&r&7 vKit!"))
+        );
         for (int slot = 9; slot < 18; slot++) {
-            chestFakeInventory.setItem(slot, (slot == 9 ? new BlockEmerald() : new BlockIron()).toItem());
+            fakeInventory.setItem(slot, (slot == 9 ? new BlockEmeraldBlock() : new BlockIronBlock()).toItem());
         }
 
-        player.addWindow(chestFakeInventory);
+        player.addWindow(fakeInventory);
 
         AtomicInteger currentSlot = new AtomicInteger(9);
         AtomicInteger currentTick = new AtomicInteger(0);
@@ -74,10 +81,10 @@ public class CrateOpenListener implements Listener {
                 currentSlot.set(9);
             }
 
-            Item oldItem = chestFakeInventory.getItem(currentSlot.get());
+            Item oldItem = fakeInventory.getItem(currentSlot.get());
 
-            chestFakeInventory.setItem(currentSlot.get(), chestFakeInventory.getItem(oldSlot));
-            chestFakeInventory.setItem(oldSlot, oldItem);
+            fakeInventory.setItem(currentSlot.get(), fakeInventory.getItem(oldSlot));
+            fakeInventory.setItem(oldSlot, oldItem);
         };
 
         AtomicReference<TaskHandler> taskHandler = new AtomicReference<>(null);
@@ -87,7 +94,7 @@ public class CrateOpenListener implements Listener {
                         this.plugin,
                         () -> {
                             // Cancel the task and submit the rewards if the animation is over or the player closes the inventory
-                            if (currentTick.get() == expectedTick.get() || chestFakeInventory.getViewers().isEmpty()) {
+                            if (currentTick.get() == expectedTick.get() || fakeInventory.getViewers().isEmpty()) {
                                 Optional.ofNullable(taskHandler.get())
                                         .ifPresentOrElse(
                                                 TaskHandler::cancel,
@@ -95,9 +102,8 @@ public class CrateOpenListener implements Listener {
                                                     throw new IllegalStateException("TaskHandler is null!");
                                                 });
 
-                                long expireAt = System.currentTimeMillis() + DateUtils.parseFromInput("1M");
-
                                 if (expectedTick.get() == 15) {
+                                    long expireAt = System.currentTimeMillis() + TimeUnit.DAYS.toMillis(30L);
                                     playerInfo.getUnlocked().put(
                                             ev.getCrate().getName().toLowerCase(),
                                             (int) (expireAt / 1000L)
@@ -108,7 +114,7 @@ public class CrateOpenListener implements Listener {
                                     player.sendMessage(TextFormat.colorize("&b&lInfinity &8» &r&7You did not unlock the &l" + ev.getCrate().getDisplayName() + "&r&7 vKit!"));
                                 }
 
-                                player.removeWindow(chestFakeInventory);
+                                fakeInventory.close(player);
 
                                 for (CrateReward crateReward : ev.getRewards()) {
                                     crateReward.submit(player);
